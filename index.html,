@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Felicien Football 2027</title>
+<style>
+body {
+  margin:0;
+  background:#075b25;
+  color:white;
+  font-family:Arial;
+  text-align:center;
+}
+h1 {color:gold}
+#field {
+  position:relative;
+  width:94%;
+  height:390px;
+  margin:15px auto;
+  background:#159447;
+  border:4px solid white;
+  border-radius:8px;
+  overflow:hidden;
+}
+.line {
+  position:absolute;
+  top:0;bottom:0;left:50%;
+  border-left:2px solid white;
+}
+.circle {
+  position:absolute;
+  width:100px;height:100px;
+  border:2px solid white;
+  border-radius:50%;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+}
+.player {
+  position:absolute;
+  width:35px;height:35px;
+  border-radius:50%;
+  background:white;
+  color:black;
+  font-weight:bold;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:2px solid gold;
+}
+#ball {
+  position:absolute;
+  font-size:28px;
+  left:48%;top:48%;
+}
+button {
+  background:gold;
+  color:black;
+  padding:13px 18px;
+  border:0;
+  border-radius:8px;
+  margin:5px;
+  font-weight:bold;
+}
+#score {font-size:24px;color:gold}
+</style>
+</head>
+<body>
+<h1>⚽ FELICIEN FOOTBALL 2027</h1>
+<h3>REAL MADRID 🆚 BARCELONA</h3>
+<div id="score">0 - 0</div>
+<div id="field">
+<div class="line"></div>
+<div class="circle"></div>
+<div class="player" style="left:20%;top:20%">1</div>
+<div class="player" style="left:20%;top:45%">2</div>
+<div class="player" style="left:20%;top:70%">3</div>
+<div class="player" style="left:35%;top:35%">4</div>
+<div class="player" style="left:35%;top:65%">5</div>
+<div class="player" style="left:48%;top:20%">6</div>
+<div class="player" style="left:48%;top:70%">7</div>
+<div class="player" style="left:65%;top:35%">8</div>
+<div class="player" style="left:65%;top:65%">9</div>
+<div class="player" style="left:80%;top:30%">10</div>
+<div class="player" style="left:80%;top:60%">11</div>
+<div id="ball">⚽</div>
+</div>
+<button onclick="move(-15,0)">⬅️</button>
+<button onclick="move(0,-15)">⬆️</button>
+<button onclick="move(0,15)">⬇️</button>
+<button onclick="move(15,0)">➡️</button>
+<br>
+<button onclick="shoot()">⚽ TERA</button>
+<button onclick="start()">▶ TANGURA</button>
+<p id="message">Kanda TANGURA utangure!</p>
+<script>
+let x=48,y=48,playing=false,goals=0;
+function move(dx,dy){
+ if(!playing)return;
+ x=Math.max(2,Math.min(94,x+dx/5));
+ y=Math.max(2,Math.min(90,y+dy/5));
+ ball.style.left=x+'%';
+ ball.style.top=y+'%';
+}
+function start(){
+ playing=true;
+ message.innerText="Umukino uratanguye! Koresha utubuto!";
+}
+function shoot(){
+ if(!playing)return;
+ if(x>85){
+ goals++;
+ document.getElementById('score').innerText=goals+" - 0";
+ message.innerText="GOOOOOAL! ⚽🎉";
+ x=48;y=48;
+ ball.style.left=x+'%';
+ ball.style.top=y+'%';
+ }else{
+ message.innerText="Genda imbere ubanze utere!";
+ }
+}
+</script>
+</body>
+</html>
