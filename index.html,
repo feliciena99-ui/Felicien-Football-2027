@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Felicien Football 2027</title>
+<style>
+body{margin:0;background:#075b28;color:white;text-align:center;font-family:Arial}
+h1{color:gold}
+#field{position:relative;margin:15px auto;width:94%;height:420px;background:#168b43;border:4px solid white;overflow:hidden}
+.line{position:absolute;top:50%;width:100%;border-top:2px solid white}
+.circle{position:absolute;top:37%;left:35%;width:100px;height:100px;border:2px solid white;border-radius:50%}
+.player{position:absolute;font-size:30px;transform:translate(-50%,-50%)}
+#ball{position:absolute;font-size:27px;left:50%;top:50%;transition:.15s}
+button{background:gold;border:0;border-radius:8px;padding:13px;margin:5px;font-weight:bold;font-size:16px}
+#score{font-size:25px;color:yellow}
+</style>
+</head>
+<body>
+<h1>⚽ FELICIEN FOOTBALL 2027</h1>
+<div id="score">REAL MADRID 0 - 0 BARCELONA</div>
+<div id="timer">06:00</div>
+<div id="field">
+<div class="line"></div><div class="circle"></div>
+<div class="player" style="left:15%;top:20%">⚽</div>
+<div class="player" style="left:25%;top:50%">👕</div>
+<div class="player" style="left:15%;top:80%">👕</div>
+<div class="player" style="left:80%;top:25%">🔵</div>
+<div class="player" style="left:80%;top:75%">🔵</div>
+<div id="ball">⚽</div>
+</div>
+<h3>COMMANDES</h3>
+<button onclick="move(-20,0)">⬅️</button>
+<button onclick="move(0,-20)">⬆️</button>
+<button onclick="move(0,20)">⬇️</button>
+<button onclick="move(20,0)">➡️</button>
+<br>
+<button onclick="shoot()">🥅 TERA</button>
+<button onclick="passBall()">PASS</button>
+<button onclick="restart()">RESTART</button>
+<script>
+let x=50,y=50,seconds=360,goals=0;
+function move(dx,dy){
+x=Math.max(3,Math.min(97,x+dx/4));
+y=Math.max(4,Math.min(96,y+dy/4));
+ball.style.left=x+'%';ball.style.top=y+'%';
+}
+function shoot(){
+if(x>75){goals++;document.getElementById('score').innerText='REAL MADRID '+goals+' - 0 BARCELONA';alert('GOOOAL! ⚽');}
+else alert('Komeza wegere igitsindo!');
+}
+function passBall(){move(12,0);}
+function restart(){x=50;y=50;goals=0;seconds=360;update();}
+function update(){
+document.getElementById('timer').innerText=
+String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
+document.getElementById('score').innerText='REAL MADRID '+goals+' - 0 BARCELONA';
+}
+setInterval(()=>{if(seconds>0){seconds--;update();}},1000);
+</script>
+</body>
+</html>
